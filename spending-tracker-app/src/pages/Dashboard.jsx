@@ -19,7 +19,12 @@ function Dashboard() {
   const fetchSpendings = async () => {
     try {
       setLoading(true);
-      const response = await fetch('http://localhost:8080/spendings');
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/spendings`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }
@@ -65,7 +70,7 @@ function Dashboard() {
 
   const handleDelete = async (id) => {
     try {
-      const response = await fetch(`http://localhost:8080/spendings/delete?id=${id}`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/spendings/delete?id=${id}`, {
         method: 'DELETE',
       });
       if (!response.ok) {
