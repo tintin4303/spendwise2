@@ -1,0 +1,15 @@
+# Go backend
+/spending-tracker-api/spending-tracker-api
+/spending-tracker-api/.env
+
+# React frontend
+/spending-tracker-app/node_modules
+/spending-tracker-app/dist
+/spending-tracker-app/.env*
+!/spending-tracker-app/.env.example
+
+# OS / Editor specific
+.DS_Store
+*.swo
+
+conversation_log.md
