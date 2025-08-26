@@ -3,6 +3,7 @@ package main
 import (
 	"log"
 	"net/http"
+	"os" // Added this import
 
 	"github.com/joho/godotenv"
 )
