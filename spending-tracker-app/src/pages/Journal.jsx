@@ -1,7 +1,5 @@
 import React from 'react';
-import Box from '@mui/material/Box';
-import TextField from '@mui/material/TextField';
-import MenuItem from '@mui/material/MenuItem';
+import { Paper, Typography, TextField, MenuItem, Button, Grid, Box } from '@mui/material';
 import dayjs from 'dayjs';
 
 function Journal() {
@@ -28,7 +26,7 @@ function Journal() {
       description,
       category: finalCategory,
       amount: parseFloat(amount),
-      date, // YYYY-MM-DD
+      date,
     };
 
     try {
@@ -53,115 +51,111 @@ function Journal() {
       setOtherCategory('');
       setAmount('');
       setDate(dayjs().format('YYYY-MM-DD'));
+      // Maybe show a success message here in the future
     } catch (error) {
       console.error('Error adding spending:', error);
     }
   };
 
   return (
-    <Box
-      sx={{
-        maxWidth: 400,
-        mx: 'auto',
-        mt: 4,
-        p: 3,
-        boxShadow: 3,
-        borderRadius: 2,
-        bgcolor: 'background.paper',
-      }}
-    >
-      <h2>Spending Journal</h2>
+    <Paper elevation={3} sx={{ p: 4, maxWidth: 600, mx: 'auto' }}>
+      <Typography variant="h5" component="h1" gutterBottom>
+        Add New Spending
+      </Typography>
       <form onSubmit={handleSubmit}>
-        <TextField
-          label="Description"
-          variant="outlined"
-          fullWidth
-          margin="normal"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-          required
-        />
-
-        <TextField
-          label="Amount (Baht)"
-          type="number"
-          variant="outlined"
-          fullWidth
-          margin="normal"
-          value={amount}
-          onChange={(e) => setAmount(e.target.value)}
-          inputProps={{ min: 0, step: 0.01 }}
-          required
-        />
-
-        <TextField
-          label="Date"
-          type="date"
-          fullWidth
-          margin="normal"
-          value={date}
-          onChange={(e) => setDate(e.target.value)}
-          InputLabelProps={{
-            shrink: true,
-          }}
-          required
-        />
-
-        <TextField
-          select
-          label="Category"
-          variant="outlined"
-          fullWidth
-          margin="normal"
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-          required
-        >
-          {categories.map((option) => (
-            <MenuItem key={option.value} value={option.value}>
-              {option.label}
-            </MenuItem>
-          ))}
-        </TextField>
-
-        {category === 'other' && (
-          <TextField
-            label="Specify Other Category"
-            variant="outlined"
-            fullWidth
-            margin="normal"
-            value={otherCategory}
-            onChange={(e) => setOtherCategory(e.target.value)}
-            required
-          />
-        )}
-
-        {description && amount && category && (
-          <Box sx={{ mt: 2, p: 2, bgcolor: '#e0f7fa', borderRadius: 1 }}>
-            <p><strong>Description:</strong> {description}</p>
-            <p><strong>Amount:</strong> Baht{amount}</p>
-            <p><strong>Date:</strong> {date}</p>
-            <p><strong>Category:</strong> {category === 'other' ? otherCategory : category}</p>
-          </Box>
-        )}
-
-        <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 2 }}>
-          <button
-            type="submit"
-            style={{
-              padding: '8px 16px',
-              borderRadius: 4,
-              border: 'none',
-              background: '#28a745',
-              color: '#fff',
-              fontWeight: 500,
-            }}
-          >
-            Add
-          </button>
-        </Box>
+        <Grid container spacing={3}>
+          <Grid xs={12}> 
+            <TextField
+              label="Description"
+              variant="outlined"
+              fullWidth
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              required
+            />
+          </Grid>
+          <Grid xs={12}> 
+            <TextField
+              label="Amount (Baht)"
+              type="number"
+              variant="outlined"
+              fullWidth
+              value={amount}
+              onChange={(e) => setAmount(e.target.value)}
+              inputProps={{ min: 0, step: 0.01 }}
+              required
+            />
+          </Grid>
+          <Grid xs={12} sm={6}> 
+            <TextField
+              label="Date"
+              type="date"
+              fullWidth
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              InputLabelProps={{
+                shrink: true,
+              }}
+              required
+            />
+          </Grid>
+          <Grid xs={12} sm={6}> 
+            <TextField
+              select
+              label="Category"
+              variant="outlined"
+              fullWidth
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              required
+              sx={{ display: 'flex' }}
+              SelectProps={{ displayEmpty: true }}
+              InputLabelProps={{ shrink: true }} 
+            >
+              <MenuItem value="" disabled>Select a category</MenuItem> 
+              {categories.map((option) => (
+                <MenuItem key={option.value} value={option.value}>
+                  {option.label}
+                </MenuItem>
+              ))}
+            </TextField>
+          </Grid>
+          {category === 'other' && (
+            <Grid xs={12}> 
+              <TextField
+                label="Specify Other Category"
+                variant="outlined"
+                fullWidth
+                value={otherCategory}
+                onChange={(e) => setOtherCategory(e.target.value)}
+                required
+              />
+            </Grid>
+          )}
+        </Grid>
       </form>
-    </Box>
+      <Button
+        variant="contained"
+        color="primary"
+        size="large"
+        fullWidth
+        sx={{ mt: 3 }}
+        onClick={handleSubmit}
+      >
+        Add Spending
+      </Button>
+      {(description || amount || category || date) && (
+      <Grid xs={12}> 
+        <Box sx={{ mt: 2, p: 2, bgcolor: 'action.hover', borderRadius: 1 }}>
+          <Typography variant="subtitle1">Preview:</Typography>
+          <Typography><strong>Description:</strong> {description}</Typography>
+          <Typography><strong>Amount:</strong> Baht {amount}</Typography>
+          <Typography><strong>Date:</strong> {date}</Typography>
+          <Typography><strong>Category:</strong> {category === 'other' ? otherCategory : category}</Typography>
+        </Box>
+      </Grid>
+      )}
+    </Paper>
   );
 }
 
